@@ -1,0 +1,3 @@
+*.shell-extension.zip
+src/locale/
+src/schemas/gschemas.compiled
