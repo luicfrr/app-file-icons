@@ -94,4 +94,4 @@ extensions.gnome.org: the site does not accept AI-generated extensions.
 
 ## License
 
-GPL-3.0-or-later. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).

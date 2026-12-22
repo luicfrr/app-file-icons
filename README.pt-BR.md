@@ -92,4 +92,4 @@ do site não aceitam extensões geradas por IA.
 
 ## Licença
 
-GPL-3.0-or-later. Veja [LICENSE](LICENSE).
+MIT. Veja [LICENSE](LICENSE).
