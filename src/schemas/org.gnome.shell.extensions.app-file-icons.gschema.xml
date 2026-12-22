@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.app-file-icons" path="/org/gnome/shell/extensions/app-file-icons/">
+    <key name="logo-size" type="i">
+      <range min="30" max="65"/>
+      <default>48</default>
+      <summary>Size of the logo on the sheet, as a percentage of the icon</summary>
+    </key>
+    <key name="hide-thumbnails" type="b">
+      <default>true</default>
+      <summary>Show the icon instead of the thumbnail for PDFs and documents</summary>
+    </key>
+    <key name="base-theme" type="s">
+      <default>'Adwaita'</default>
+      <summary>The user's icon theme, restored when the extension is disabled</summary>
+    </key>
+    <key name="added-thumbnails" type="as">
+      <default>[]</default>
+      <summary>Types the extension added to the list of disabled thumbnailers</summary>
+    </key>
+  </schema>
+</schemalist>

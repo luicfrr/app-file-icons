@@ -1,0 +1,9 @@
+{
+  "uuid": "app-file-icons@luicfrr.github.io",
+  "name": "App File Icons",
+  "description": "Shows each file as a sheet with the icon of the application that opens it by default, like on Windows.",
+  "shell-version": ["46", "47", "48", "49", "50", "51"],
+  "settings-schema": "org.gnome.shell.extensions.app-file-icons",
+  "gettext-domain": "app-file-icons",
+  "url": "https://github.com/luicfrr/app-file-icons"
+}
