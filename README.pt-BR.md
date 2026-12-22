@@ -53,13 +53,16 @@ curl -Lo ~/.local/share/app-file-icons/python.svg \
 
 Para descobrir o nome, rode `gio info -a standard::content-type arquivo`: em
 `text/x-python3`, valem `text-x-python3`, `python3` e `python`. Um logo nessa
-pasta tem prioridade sobre todas as outras regras.
+pasta tem prioridade sobre todas as outras regras, exceto em pastas, discos,
+executáveis, arquivos `.desktop` e binários desconhecidos
+(`application/octet-stream`), que sempre mantêm o ícone do sistema.
 
 ## Como funciona
 
 O GNOME escolhe o ícone de um arquivo pelo tipo MIME, sem olhar o aplicativo
 padrão. A extensão gera o tema `~/.local/share/icons/AppFileIcons`, que herda o
-tema atual e troca só os ícones dos tipos de arquivo que têm um app padrão.
+tema atual e troca só os ícones dos tipos de arquivo que têm um app padrão ou
+um logo seu.
 
 | Arquivo | Função |
 |---|---|
@@ -75,7 +78,8 @@ O `make pack` inclui todos os idiomas de `po/`.
 
 ## Compatibilidade
 
-Declarada para o GNOME 46 a 51. Testada no GNOME 46.
+Declarada para o GNOME 46 a 51. Testada no GNOME 46 e no GNOME 51.2 (Fedora 45
+Workstation). O GNOME 47 a 50 não foi testado.
 
 ## Remoção
 
