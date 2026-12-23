@@ -39,6 +39,46 @@ rm -rf ~/.cache/thumbnails
 nautilus -q
 ```
 
+### Arquivos do mesmo tipo aparecem com ícones diferentes
+
+Quando a extensão de um arquivo não está registrada no sistema, o GNOME adivinha
+o tipo pelo conteúdo. Por isso, arquivos com a mesma extensão podem receber tipos
+e ícones diferentes. Veja o tipo de cada arquivo com:
+
+```bash
+gio info -a standard::content-type arquivo
+```
+
+Se os tipos forem diferentes, registre a extensão: o nome passa a valer mais que
+o conteúdo. Exemplo para a extensão fictícia `.myext`, como texto puro:
+
+```bash
+mkdir -p ~/.local/share/mime/packages
+cat > ~/.local/share/mime/packages/myext.xml <<'XML'
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="text/x-myext">
+    <comment>Meu tipo de arquivo</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.myext"/>
+  </mime-type>
+</mime-info>
+XML
+update-mime-database ~/.local/share/mime
+```
+
+Reabra o Arquivos (`nautilus -q`) para ver a mudança. Um logo em
+`~/.local/share/app-file-icons/myext.svg` passa a valer para esse tipo (veja
+[Logos de linguagens](#logos-de-linguagens)).
+
+Para desfazer, apague o XML e atualize o banco de novo:
+
+```bash
+rm ~/.local/share/mime/packages/myext.xml
+update-mime-database ~/.local/share/mime
+```
+
 ## Logos de linguagens
 
 Coloque arquivos `.svg` ou `.png` em `~/.local/share/app-file-icons/`, com o nome
