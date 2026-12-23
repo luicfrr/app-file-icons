@@ -24,7 +24,9 @@ skipped before any rule and keep the system icon.
 1. A user logo in `~/.local/share/app-file-icons/` (e.g. `python.svg`) wins.
 2. Archives (generic icon `package-x-generic`) keep the system icon.
 3. Text that opens in the same app as `text/plain` uses the language logo, if one
-   is installed, or the system icon.
+   is installed, or the system icon. Text the system presents as a document
+   (generic icon `x-office-*`, e.g. Markdown) falls through to rule 4 instead of
+   using the system icon.
 4. Everything else uses the theme's sheet (`application-x-generic`) with the app
    icon in the center. Types without a default app keep the system icon.
 

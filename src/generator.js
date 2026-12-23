@@ -12,7 +12,7 @@ import GdkPixbuf from 'gi://GdkPixbuf';
 import Gtk from 'gi://Gtk?version=4.0';
 import System from 'system';
 
-const VERSION = 2;
+const VERSION = 3;
 const SIZES = [16, 24, 32, 48, 64, 96, 128, 256, 512];
 const LARGEST = 512;
 const GRID = 64;
@@ -103,6 +103,11 @@ function isText(type) {
     return type === 'application/x-zerosize' || Gio.content_type_is_a(type, 'text/plain');
 }
 
+// Text the system presents as a document (e.g. Markdown), not as code or plain text
+function isDocument(type) {
+    return Gio.content_type_get_generic_icon_name(type)?.startsWith('x-office-') ?? false;
+}
+
 // Map of file type to logo path. Types left out keep the system icon
 function mapTypes() {
     const theme = openTheme(baseTheme);
@@ -125,12 +130,14 @@ function mapTypes() {
             continue;
 
         // Text opened in the regular editor: language logo or system icon.
-        // With another application (e.g. HTML in the browser), use its icon
+        // Documents without a logo, and text opened with another application
+        // (e.g. HTML in the browser), use the application icon
         if (isText(type) && editor && app.equal(editor)) {
             const logo = findInstalledLogo(theme, type);
             if (logo)
                 types.set(type, logo);
-            continue;
+            if (logo || !isDocument(type))
+                continue;
         }
 
         const id = app.get_id() ?? app.get_name();

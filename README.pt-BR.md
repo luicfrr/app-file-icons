@@ -7,7 +7,8 @@ aplicativo que o abre por padrão, como no Windows.
 
 - Compactados (zip, rar, 7z...) mantêm o ícone do sistema.
 - Textos abertos no editor padrão usam o logo da linguagem, se houver, ou o
-  ícone do sistema.
+  ícone do sistema. Documentos como Markdown usam o ícone do aplicativo no lugar
+  do ícone do sistema.
 - Usa a folha do seu próprio tema de ícones.
 - Atualiza sozinha ao trocar o aplicativo padrão, instalar apps ou mudar de tema.
 - Tamanho do logo ajustável nas preferências.

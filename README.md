@@ -7,7 +7,8 @@ application that opens it by default, like on Windows.
 
 - Archives (zip, rar, 7z...) keep the system icon.
 - Text files opened in your default editor use the logo of their language, if
-  available, or the system icon.
+  available, or the system icon. Documents such as Markdown use the application
+  icon instead of the system icon.
 - Uses the sheet from your own icon theme.
 - Updates itself when you change a default application, install apps or switch
   themes.
